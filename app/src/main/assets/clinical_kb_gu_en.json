@@ -1,0 +1,287 @@
+{
+  "version": "1.0",
+  "source": "Gujarat State Health Department • TeCHO+ / MoHFW Maternal Health Guidelines (Sub-Centre Morjadi, PHC Sagai)",
+  "updated": "2026-12",
+  "entries": [
+    {
+      "id": "severe_anemia",
+      "category": "Anemia",
+      "titleGu": "ગંભીર એનિમિયા પ્રોટોકોલ (Severe Anemia: Hb < 7.0 gm%)",
+      "keywords": [
+        "severe anemia",
+        "severe anaemia",
+        "ગંભીર એનિમિયા",
+        "ગંભીર પાંડુરોગ",
+        "hb < 7",
+        "hb<7",
+        "less than 7",
+        "7 થી ઓછું",
+        "7થી ઓછું",
+        "6.4",
+        "6.5",
+        "6.0",
+        "blood transfusion",
+        "લોહી ચઢાવવું",
+        "રક્ત ચઢાવવું",
+        "prc",
+        "packed cell",
+        "critical hb",
+        "તાત્કાલિક",
+        "emergency anemia"
+      ],
+      "response": "# 🚨 ગંભીર એનિમિયા પ્રોટોકોલ (Severe Anemia • Hb < 7.0 gm%)\n\n૧. 🚨 તાત્કાલિક સબસેન્ટર કક્ષાએ સ્થિરતા (Immediate Sub-Centre Stabilization)\n• સગર્ભા બહેનને **High-Risk Pregnancy (HRP - Red Sticker)** તરીકે તરત જ ચિહ્નિત કરો અને TeCHO+ માં અપડેટ કરો.\n• **Vitals તપાસો**: BP, Pulse Rate, Respiratory Rate, SpO₂, તાવ, શ્વાસ ચઢવો (Dyspnea), છાતીમાં દુખાવો, ચક્કર અથવા પગે સોજા (Pedal Edema) તપાસો.\n• દર્દીને **ડાબી બાજુ પડખે (Left Lateral Position)** સુવડાવો, આરામ આપો અને શક્ય હોય તો **Oxygen** સપોર્ટ આપો.\n• **ખૂબ મહત્વનું**: જો Hb < 7.0 gm% હોય અથવા હૃદય/શ્વાસના લક્ષણો (CCF signs) હોય તો સબસેન્ટર ખાતે **IV Iron Sucrose સીધું આપશો નહીં** — પહેલા FRU/CHC ખાતે **Blood Transfusion** મૂલ્યાંકન કરાવવું ફરજિયાત છે.\n\n૨. 🏥 CHC / FRU / જિલ્લા હોસ્પિટલ તાત્કાલિક રેફરલ (Referral Protocol)\n• **108 / Khilkhilat / 104** એમ્બ્યુલન્સ દ્વારા સબસેન્ટરથી **સૌથી નજીકના FRU / CHC** ખાતે **એ જ દિવસે** મોકલો.\n• **મમતા કાર્ડ + રેફરલ સ્લિપ** સાથે મોકલો: LMP, EDD, ગર્ભાવસ્થા અઠવાડિયા, બધા Hb રિપોર્ટ્સ, BP અને આપેલ પ્રાથમિક સારવાર.\n• **MO (PHC Sagai) અને THO** ને ફોન પર તાત્કાલિક જાણ કરો (Case Intimation).\n• **સલાહ**: ડિલિવરી ફરજિયાતપણે **FRU / CHC (Blood Storage Unit ધરાવતી સંસ્થા)** ખાતે જ કરાવવાનું આયોજન કરો.\n\n૩. 💉 Blood Transfusion & CHC/FRU સારવાર નિયમો\n• **Hb < 5.0 gm%** (કોઈપણ અઠવાડિયે) અથવા **Hb 5.0–6.9 gm%** સાથે **≥34 અઠવાડિયા** / શ્વાસ ચઢવો / CCF → **Packed Red Cells (PRC / Blood Transfusion)** માટે તાત્કાલિક દાખલ.\n• **14–34 અઠવાડિયા** અને સ્થિર દર્દી → સ્ત્રીરોગ નિષ્ણાત / MO ની દેખરેખ હેઠળ **Blood Transfusion** અથવા **IV Iron Sucrose / FCM** (ડૉઝ Ganzoni ફોર્મ્યુલાથી).\n• **Folic Acid 5 mg** દરરોજ ચાલુ રાખો અને **Albendazole 400 mg** (બીજા/ત્રીજા ત્રિમાસિકમાં 1 વખત, જો ન લીધી હોય તો) આપો.\n\n૪. 📋 ફોલો-અપ અને પરામર્શ (Follow-up & Counseling)\n• **દર ૭ દિવસે** આશા/ANM દ્વારા હોમ વિઝિટ અને Hb રિકોર્ડિંગ.\n• **રેડ ફ્લેગ ચિહ્નો**: શ્વાસ લેવામાં તકલીફ, હૃદયના ધબકારા વધવા, બેભાન થવું, રક્તસ્ત્રાવ થાય તો તરત જ **108** બોલાવો.\n• **પોષણ સહાય**: ગોળ, ખજૂર, તલ, લીલા શાકભાજી, પાલક, બીટ, મગ/ચણા અને લીંબુ પાણી (Vitamin C) રોજ લેવા સમજાવો. ચા-કોફી જમ્યાના 2 કલાક પછી જ લો."
+    },
+    {
+      "id": "moderate_mild_anemia",
+      "category": "Anemia",
+      "titleGu": "મધ્યમ અને હળવો એનિમિયા (Moderate 7–9.9 / Mild 10–10.9 gm%)",
+      "keywords": [
+        "moderate anemia",
+        "mild anemia",
+        "મધ્યમ એનિમિયા",
+        "હળવો એનિમિયા",
+        "hb 7",
+        "hb 8",
+        "hb 9",
+        "hb 10",
+        "7-9.9",
+        "10-10.9",
+        "iron sucrose",
+        "ifa dose",
+        "ifa ગોળી",
+        "આયર્નની ગોળી",
+        "fcm",
+        "iv iron"
+      ],
+      "response": "# 🩺 મધ્યમ અને હળવો એનિમિયા વ્યવસ્થાપન (Mild & Moderate Anemia)\n\n૧. 📌 હળવો એનિમિયા (Mild Anemia • Hb 10.0 – 10.9 gm%)\n• **IFA (Ferrous Sulphate + Folic Acid)**: **2 ગોળી દરરોજ** (1 સવારે, 1 રાત્રે) — 100 દિવસ સુધી અથવા ડિલિવરી સુધી.\n• **Albendazole 400 mg**: બીજા ત્રિમાસિક (14–28 અઠવાડિયા) માં 1 સિંગલ ડૉઝ.\n• **ફોલો-અપ**: દર **૪ અઠવાડિયે** Hb ફરીથી તપાસો.\n• **ટાર્ગેટ**: ડિલિવરી પહેલા Hb **≥ 11.0 gm%** થવું જોઈએ.\n\n૨. ⚠️ મધ્યમ એનિમિયા (Moderate Anemia • Hb 7.0 – 9.9 gm%)\n• **14–34 અઠવાડિયા**: **IV Iron Sucrose** (અથવા FCM) PHC/CHC ખાતે ડૉક્ટરની દેખરેખ હેઠળ **સર્વોત્તમ પસંદગી** છે (જો Oral IFA સહન ન થાય કે Hb ન વધે).\n• **IV Iron Sucrose ડૉઝિંગ**: સામાન્ય રીતે **200 mg (2 ampoules)** 100 ml NS માં 20–30 મિનિટમાં ધીમે ધીમે, **અઠવાડિયામાં 2 વખત** (બે ડૉઝ વચ્ચે ઓછામાં ઓછો 48 કલાકનો ગેપ). **પ્રથમ ત્રિમાસિક (<14w) માં IV Iron આપવું નહીં**.\n• **ઓરલ IFA**: 2 ગોળી દરરોજ (સાંજે/રાત્રે જમ્યા પછી લીંબુ પાણી સાથે).\n• **ફોલો-અપ**: દર **૨ અઠવાડિયે** Hb ચેક કરો. જો 4 અઠવાડિયામાં Hb ≥1 gm% ન વધે તો **MO ને રેફર** કરી Sickle Cell / Thalassemia / Worm infestation તપાસ કરાવો.\n\n૩. ✅ સામાન્ય Hb (Normal • Hb ≥ 11.0 gm%)\n• **પ્રોફિલેક્ટિક IFA**: **1 ગોળી દરરોજ** (180 દિવસ માટે, 14 અઠવાડિયાથી શરૂ).\n• **Calcium**: 500 mg ની **2 ગોળી** દરરોજ (IFA થી **ઓછામાં ઓછા 2 કલાક અલગ** રાખો — ક્યારેય સાથે ન લો)."
+    },
+    {
+      "id": "ganzoni_formula",
+      "category": "Calculator",
+      "titleGu": "Ganzoni ફોર્મ્યુલા (Total Iron Deficit & IV Iron Sucrose ડૉઝ)",
+      "keywords": [
+        "ganzoni",
+        "iron deficit",
+        "iron sucrose dose",
+        "કુલ આયર્ન ખાધ",
+        "આયર્ન ડૉઝ",
+        "ગણતરી",
+        "formula",
+        "ampoule",
+        "વજન"
+      ],
+      "response": "# 📋 Ganzoni ફોર્મ્યુલા (Total Iron Deficit ગણતરી)\n\n૧. 📊 સ્ટાન્ડર્ડ મેડિકલ સૂત્ર (Formula)\n• **Total Iron Deficit (mg) = [Weight (kg) × (Target Hb - Actual Hb) × 2.4] + 500 mg (Iron Stores)**\n• સગર્ભાવસ્થામાં સામાન્ય **Target Hb = 11.0 gm%**\n• Iron Stores માટે **+500 mg** (જો વજન < 35 kg હોય તો સામાન્ય રીતે 15 mg/kg મુજબ MO નક્કી કરે).\n\n૨. 💉 ઉદાહરણ (45 kg વજન, Hb 6.5 gm%)\n• **Hb તફાવત**: `11.0 - 6.5 = 4.5 gm%`\n• **હિમોગ્લોબિન ખાધ**: `45 × 4.5 × 2.4 = 486 mg`\n• **Iron Stores ઉમેરો**: `486 + 500 = 986 mg` (≈ **1,000 mg કુલ આયર્ન**)\n• **100 mg IV Iron Sucrose ampoules**: `~10 ampoules` (સામાન્ય રીતે **5 સેશન × 200 mg**, 48 કલાકના અંતરે).\n\n૩. 🚨 સુરક્ષા નિયમો (Safety Rules)\n• **Hb < 7.0 gm%** હોય તો પહેલા **CHC/FRU ખાતે Blood Transfusion** માટે મૂલ્યાંકન કરાવવું.\n• **પ્રથમ ત્રિમાસિક (0–13 અઠવાડિયા)** માં IV Iron Sucrose **આપવું નહીં**.\n• Infusion પહેલા અને પછી **BP / Pulse** તપાસો અને **Anaphylaxis kit (Adrenaline)** તૈયાર રાખો.\n• **TIP**: તમે આ ચેટમાં સીધું લખી શકો છો — દા.ત. `48 kg 8.2` — અને હું તરત જ ગણતરી કરી આપીશ!"
+    },
+    {
+      "id": "td_immunization",
+      "category": "Vaccination",
+      "titleGu": "TD રસીકરણ શેડ્યૂલ અને નિયમો (Td-1, Td-2, Td-Booster)",
+      "keywords": [
+        "td",
+        "td1",
+        "td2",
+        "td-1",
+        "td-2",
+        "booster",
+        "tt",
+        "tetanus",
+        "vaccine",
+        "vaccination",
+        "immunization",
+        "રસી",
+        "રસીકરણ",
+        "ધનુર",
+        "28 દિવસ",
+        "gap",
+        "૨ વર્ષ",
+        "3 years",
+        "ડિલિવરી"
+      ],
+      "response": "# 💉 TD રસીકરણ શેડ્યૂલ અને નિયમો (Td-1, Td-2 & Td-Booster)\n\n૧. 🗓️ સગર્ભા બહેનો માટે પ્રમાણભૂત શેડ્યૂલ\n• **Td-1 (પ્રથમ ડૉઝ)**: સગર્ભાવસ્થાની **નોંધણી થાય કે તરત જ** (Early ANC Registration — 1st Trimester માં શ્રેષ્ઠ). ડૉઝ: **0.5 ml IM (Upper Arm / Deltoid)**.\n• **Td-2 (બીજો ડૉઝ)**: Td-1 આપ્યાના **ઓછામાં ઓછા 4 અઠવાડિયા (28 દિવસ) પછી**. (સંભવતઃ ડિલિવરીના **2 અઠવાડિયા પહેલા** પૂર્ણ થવું જોઈએ).\n• **Td-Booster (બૂસ્ટર ડૉઝ)**: જો છેલ્લી સગર્ભાવસ્થા **3 વર્ષની અંદર** (દા.ત., 2 વર્ષ પહેલા) થઈ હોય **અને** તેમાં Td-1/Td-2 (2 પૂર્ણ ડૉઝ) આપવામાં આવ્યા હોય → તો ફક્ત **1 જ Td-Booster ડૉઝ (0.5 ml IM)** આપવો. ફરીથી 2 ડૉઝની જરૂર નથી.\n\n૨. ⚠️ ખાસ કિસ્સાઓ અને નિયમો\n• જો છેલ્લી ડિલિવરીને **3 વર્ષથી વધુ સમય** થઈ ગયો હોય OR જૂના રસીકરણના પુરાવા/મમતા કાર્ડ ઉપલબ્ધ ન હોય → તો **Td-1 અને Td-2 (બંને ડૉઝ)** 28 દિવસના અંતરે આપો.\n• **28 દિવસથી ઓછો ગેપ** રાખીને Td-2 ન આપવો.\n• જો Td-2 માટે મોડું થયું હોય (દા.ત. 2 મહિના થયા હોય), તો Td-1 ફરીથી ન આપો — સીધો **Td-2** જ આપી દો.\n• **Open Vial Policy**: ખોલેલી Td વાયલ **28 દિવસ** સુધી વાપરી શકાય છે (જો VVM સારી હોય, ફ્રીઝ ન થઈ હોય અને લેબલ પર તારીખ-સમય લખેલ હોય).\n\n૩. ✅ AEFI સાવચેતી અને રેકોર્ડિંગ\n• રસી આપ્યા પછી **30 મિનિટ** બેસવા કહો (AEFI નિરીક્ષણ).\n• સામાન્ય હળવો દુખાવો કે સોજો આવે તો ચિંતા ન કરવા સમજાવો — હાથને માલિશ કરવો નહીં.\n• **મમતા કાર્ડ**, RCH રજીસ્ટર અને **TeCHO+ / ANC Shield** માં આપેલ તારીખ + બેચ નંબર તરત જ નોંધો."
+    },
+    {
+      "id": "hrp_pih_warning",
+      "category": "High-Risk",
+      "titleGu": "હાઈ-રિસ્ક ગર્ભાવસ્થા (HRP), PIH / BP ≥ 140/90 & રેડ ફ્લેગ ચિહ્નો",
+      "keywords": [
+        "hrp",
+        "high risk",
+        "high-risk",
+        "હાઈ-રિસ્ક",
+        "હાઈ રિસ્ક",
+        "pih",
+        "bp",
+        "blood pressure",
+        "140/90",
+        "160/110",
+        "eclampsia",
+        "pre-eclampsia",
+        "બ્લડ પ્રેશર",
+        "સોજા",
+        "danger signs",
+        "warning signs",
+        "રેડ ફ્લેગ",
+        "ખતરાના ચિહ્નો",
+        "referral",
+        "રેફરલ",
+        "mgso4",
+        "આંચકી"
+      ],
+      "response": "# 🚨 હાઈ-રિસ્ક ગર્ભાવસ્થા (HRP) • PIH / BP ≥140/90 અને ખતરાના ચિહ્નો\n\n૧. 🚨 બ્લડ પ્રેશર / PIH અને Pre-eclampsia પ્રોટોકોલ\n• **હળવું/મધ્યમ PIH (BP 140/90 થી 159/109 mmHg)**: 15 મિનિટ આરામ પછી ફરી BP માપો. Urine Albumin/Protein તપાસો. **PHC/CHC MO ને રેફર** કરો અને અઠવાડિયે 1 વાર BP + Urine check કરો.\n• **ગંભીર Pre-eclampsia (BP ≥ 160/110 mmHg)** OR BP ≥140/90 સાથે **માથાનો સખત દુખાવો, આંખે અંધારા/ઝાંખું દેખાવું, પેટના ઉપરના ભાગમાં દુખાવો (Epigastric pain), ઉલટી કે અચાનક પગ/ચહેરા પર સોજા**:\n  - તાત્કાલિક **108 દ્વારા FRU/CHC** ખાતે રેફર કરો (ડાબા પડખે સુવડાવીને).\n  - જો આંચકી (Eclampsia) આવે તો **સુરક્ષિત સ્થિતિ (Left Lateral)**, વાયુમાર્ગ ખુલ્લો રાખો અને MO ની સલાહ મુજબ **MgSO₄ Loading Dose (Pritchard Regimen)** શરૂ કરી તરત જ FRU મોકલો.\n\n૨. ⚠️ મુખ્ય HRP કેટેગરી (Red Sticker Criteria)\n• **Hb < 7.0 gm%** (ગંભીર એનિમિયા) અથવા સતત ઘટતું Hb\n• **BP ≥ 140/90 mmHg** / Pre-eclampsia / અગાઉની આંચકી\n• **GDM** (2 કલાક OGTT ≥ 140 mg/dL)\n• **અગાઉનું સિઝેરિયન (Previous LSCS)** / BOH (વારંવાર કસુવાવડ કે મૃત બાળક)\n• **જોડિયા ગર્ભાવસ્થા (Twin/Multiple)** / Breech કે Transverse lie\n• **ઉંમર < 19 વર્ષ (Teenage)** અથવા **≥ 35 વર્ષ (Elderly)** / ઊંચાઈ < 145 cm / વજન < 45 kg\n• **Sickle Cell**, HIV / HBsAg / Syphilis (VDRL) પોઝિટિવ, Hypothyroidism\n\n૩. 🏥 તાત્કાલિક રેફરલ માટે 5 મુખ્ય રેડ ફ્લેગ ચિહ્નો (Danger Signs)\n• યોનિમાર્ગમાંથી **કોઈપણ રક્તસ્ત્રાવ (Bleeding / Spotting)**\n• **પેટમાં સખત દુખાવો** અથવા સમય પહેલા પાણી છૂટવું (PROM / Leaking)\n• **ગર્ભનું હલનચલન ઓછું થવું અથવા બંધ થવું** (Reduced Fetal Movements)\n• **સખત તાવ, શ્વાસ ચઢવો, ચક્કર આવવા કે બેભાન થવું**\n• **સખત માથાનો દુખાવો, ઝાંખું દેખાવું, ચહેરા/હાથ/પગ પર અચાનક સોજા**\n\n૪. 📌 રેફરલ નિયમ\n• **દરેક HRP માતા માટે**: જન્મ તૈયારી (Birth Plan), **રોકડ/ટ્રાન્સપોર્ટ (108)**, બ્લડ ડોનર વ્યવસ્થા અને **FRU ડિલિવરી** માટે અગાઉથી જ પ્લાન તૈયાર રાખો."
+    },
+    {
+      "id": "gdm_screening",
+      "category": "High-Risk",
+      "titleGu": "GDM સ્ક્રીનીંગ અને વ્યવસ્થાપન (75g DIPSI OGTT)",
+      "keywords": [
+        "gdm",
+        "sugar",
+        "diabetes",
+        "ogtt",
+        "dipsi",
+        "75g",
+        "glucose",
+        "સુગર",
+        "ડાયાબિટીસ",
+        "બ્લડ સુગર",
+        "140 mg"
+      ],
+      "response": "# 🩺 GDM (Gestational Diabetes Mellitus) સ્ક્રીનીંગ અને સારવાર\n\n૧. 🔍 સ્ક્રીનીંગ ક્યારે અને કેવી રીતે? (DIPSI 75g Test)\n• **પ્રથમ તપાસ**: પ્રથમ ANC મુલાકાત સમયે (1st Trimester).\n• **બીજી તપાસ**: જો પ્રથમ રિપોર્ટ નોર્મલ હોય તો **24–28 અઠવાડિયા** દરમિયાન ફરીથી કરો.\n• **પદ્ધતિ**: દર્દી ભૂખ્યા પેટે હોય કે જમ્યા હોય — **75 gm ગ્લુકોઝ** 300 ml પાણીમાં 5–10 મિનિટમાં પીવડાવો અને બરાબર **2 કલાક પછી** બ્લડ સુગર તપાસો.\n• **GDM નિદાન**: 2 કલાકનું બ્લડ સુગર **≥ 140 mg/dL** → **GDM Positive (HRP)**!\n\n૨. 🏥 વ્યવસ્થાપન અને ફોલો-અપ\n• **પ્રથમ 2 અઠવાડિયા (MNT આહાર)**: ખાંડ/મીઠાઈ/મેંદો બંધ કરો, થોડું-થોડું વારંવાર જમો (6 નાના ભોજન), ફાઇબરયુક્ત શાકભાજી-દાળ વધારો અને રોજ 30 મિનિટ ચાલવું.\n• **2 અઠવાડિયા પછી PPBS**: જો ≥ 120 mg/dL રહે તો **MO / Physician / FRU** ને રેફર કરો (Insulin / Metformin મૂલ્યાંકન માટે).\n• **ડિલિવરી**: GDM માતાની ડિલિવરી **CHC/FRU (SNCU સુવિધા ધરાવતી)** ખાતે કરાવવી — નવજાત શિશુમાં hypoglycemia નિવારવા માટે."
+    },
+    {
+      "id": "special_hrp_conditions",
+      "category": "High-Risk",
+      "titleGu": "Previous LSCS, Twin Pregnancy, Malpresentation & BOH માર્ગદર્શિકા",
+      "keywords": [
+        "lscs",
+        "cesarean",
+        "caesarean",
+        "સિઝેરિયન",
+        "ઓપરેશન",
+        "twin",
+        "જોડિયા",
+        "multiple",
+        "breech",
+        "boh",
+        "teenage",
+        "elderly",
+        "ઉંમર"
+      ],
+      "response": "# 🏥 જટિલ હાઈ-રિસ્ક સ્થિતિઓ (Previous LSCS, Twin, BOH)\n\n૧. 🚨 અગાઉનું સિઝેરિયન (Previous LSCS)\n• ફરજિયાતપણે **FRU / CHC (Operation Theatre સુવિધા)** ખાતે જ ડિલિવરી આયોજન કરો (ક્યારેય ઘરે કે સબસેન્ટરમાં નહીં).\n• **36–37 અઠવાડિયા** સુધીમાં OBGYN મૂલ્યાંકન અને Scar tenderness તપાસ કરાવો.\n• નીચેના ભાગે દુખાવો, રક્તસ્ત્રાવ કે પ્રસૂતિની પીડા શરૂ થતાં જ **108 દ્વારા FRU** મોકલો.\n\n૨. ⚠️ જોડિયા ગર્ભાવસ્થા (Twin / Multiple Pregnancy)\n• **HRP (Red Sticker)** — વધુ પોષણ (વધારાનો આહાર + IFA + Calcium + Folic Acid).\n• **18–20w Anomaly Scan** અને **28–32w Growth Scan** ફરજિયાત.\n• Preterm labour અને Post-Partum Haemorrhage (PPH) નું વધુ જોખમ → **36 અઠવાડિયા** પહેલા જ FRU Birth Preparedness.\n\n૩. 📌 BOH / Teenage (<19) / Elderly (≥35) / Malpresentation\n• **અગાઉ વારંવાર કસુવાવડ કે મૃત બાળક (BOH)**: PHC MO & Specialist દ્વારા વિશેષ ANC ફોલો-અપ અને 2nd/3rd Trimester USG.\n• **Breech / Transverse Lie (≥36 અઠવાડિયા)**: તરત જ **FRU ખાતે** Obstetrician મૂલ્યાંકન."
+    },
+    {
+      "id": "sickle_cell_anemia",
+      "category": "High-Risk",
+      "titleGu": "સિકલ સેલ (Sickle Cell Trait/Disease) + એનિમિયા ANC સંભાળ",
+      "keywords": [
+        "sickle cell",
+        "sickle",
+        "સિકલ સેલ",
+        "sct",
+        "scd",
+        "trait",
+        "hplc",
+        "pain crisis",
+        "thalassemia"
+      ],
+      "response": "# 🩺 સિકલ સેલ + ગર્ભાવસ્થા (Sickle Cell Care Protocol)\n\n૧. 🔍 નિદાન અને વર્ગીકરણ\n• ગુજરાતના આદિવાસી વિસ્તારોમાં (PHC Sagai / Morjadi) દરેક સગર્ભા બહેનનું **Sickle Solubility Test** કરો; પોઝિટિવ આવે તો **HPLC (Electrophoresis)** દ્વારા **AS (Trait)** કે **SS (Disease)** નક્કી કરો.\n• **SS (Disease)** માતાઓને ફરજિયાત **High-Risk (HRP)** તરીકે નોંધી **FRU/District Hospital** સાથે જોડો.\n\n૨. 💉 વિશેષ દવા અને સાવચેતી\n• **Folic Acid 5 mg** દરરોજ ફરજિયાત આપો.\n• **Iron સાવચેતી**: MO ની સલાહ અને **Serum Ferritin / CBC** વગર વારંવાર **IV Iron Sucrose** ન આપો (Iron overload નું જોખમ).\n• **હાઇડ્રેશન**: દિવસમાં ઓછામાં ઓછું **3–4 લિટર** પાણી/પ્રવાહી પીવા સમજાવો — ડીહાઇડ્રેશનથી **Pain Crisis** થાય છે.\n• **તાવ/ચેપ નિવારણ**: મચ્છરદાની (LLIN), પેશાબ ચેપ તપાસ, અને તાવ આવે તો તરત જ PHC ખાતે બતાવો.\n\n૩. 🚨 કટોકટી રેફરલ ચિહ્નો\n• હાડકાં/સાંધામાં સખત દુખાવો (Pain Crisis), છાતીમાં દુખાવો, શ્વાસ ચઢવો, કમળો વધવો, તાવ ≥100.4°F → **તાત્કાલિક 108 થી FRU/DH** મોકલો."
+    },
+    {
+      "id": "anc_schedule_pmsma",
+      "category": "ANC Schedule",
+      "titleGu": "ANC મુલાકાત શેડ્યૂલ (ANC 1–4), PMSMA અને મમતા દિવસ ચેકલિસ્ટ",
+      "keywords": [
+        "anc",
+        "anc-1",
+        "anc-2",
+        "anc-3",
+        "anc-4",
+        "pmsma",
+        "mamta diwas",
+        "vhnd",
+        "મમતા દિવસ",
+        "ચેકલિસ્ટ",
+        "checklist",
+        "schedule",
+        "મુલાકાત",
+        "9th",
+        "usg",
+        "anomaly scan"
+      ],
+      "response": "# 🗓️ ANC મુલાકાત શેડ્યૂલ (ANC 1–4), PMSMA & મમતા દિવસ ચેકલિસ્ટ\n\n૧. 🗓️ 4 ફરજિયાત ANC મુલાકાતો (Minimum 4 Visits)\n• **ANC-1 (12 અઠવાડિયાની અંદર / Registration)**: LMP, EDD, BP, Weight, Height, Hb, Urine Albumin/Sugar, Blood Group/Rh, HIV, HBsAg, Syphilis (VDRL), Sickle Cell, **Td-1**, Folic Acid 400 mcg.\n• **ANC-2 (14–26 અઠવાડિયા)**: BP, Weight, Fundal Height, Hb, **Td-2 / Booster**, **18–20w Anomaly Scan (USG)**, IFA + Calcium શરૂ, Albendazole 400 mg.\n• **ANC-3 (28–34 અઠવાડિયા)**: BP, Weight, Fetal Heart Sound (FHS), Presentation, Hb, 24–28w Repeat GDM (OGTT), Birth Plan.\n• **ANC-4 (36 અઠવાડિયા થી ડિલિવરી સુધી)**: BP, Weight, FHS, Lie/Presentation, Hb, **FRU/CHC ડિલિવરી કન્ફર્મેશન**, **108 & JSSK** માહિતી.\n\n૨. 🏥 PMSMA (પ્રધાનમંત્રી સુરક્ષિત માતૃત્વ અભિયાન — દર મહિનાની 9 તારીખ)\n• **2nd અને 3rd Trimester (14+ અઠવાડિયા)** ની તમામ બહેનો અને **બધા HRP કેસો** ની **MO/OBGYN દ્વારા ખાસ તપાસ**.\n• Lab Panel, USG/Scan, IV Iron Sucrose અને Red/Green Sticker ચકાસણી.\n\n૩. ✅ મમતા દિવસ (VHND) ચેકલિસ્ટ — ANM / CHO / ASHA\n• **સાધનો**: BP Apparatus, Stethoscope, Weighing Machine, Inch Tape, Fetoscope, Digital Hb Meter + Strips, Glucostrips, Urine Dipsticks, Td + Vaccines (Cold Chain / ILR + VVM).\n• **દવાઓ**: IFA (Red/Blue), Calcium 500mg, Folic Acid, Albendazole, ORS, Misoprostol/Kit (MO મુજબ), Anaphylaxis Kit (Adrenaline).\n• **રેકોર્ડિંગ**: RCH Register, Mamta Card (MCP), HRP Red List, **TeCHO+ / ANC Shield** માં તે જ દિવસે એન્ટ્રી."
+    },
+    {
+      "id": "nutrition_ifa_counseling",
+      "category": "Counseling",
+      "titleGu": "એનિમિયા માટે દેશી આહાર ચાર્ટ અને IFA ગોળી કાઉન્સેલિંગ",
+      "keywords": [
+        "diet",
+        "nutrition",
+        "food",
+        "આહાર",
+        "ખોરાક",
+        "દેશી આહાર",
+        "ifa",
+        "ઉલટી",
+        "ગેરમાન્યતા",
+        "કાળા ઝાડા",
+        "myth",
+        "constipation",
+        "counseling",
+        "પરામર્શ",
+        "calcium",
+        "કેલ્શિયમ"
+      ],
+      "response": "# 📋 દેશી પૌષ્ટિક આહાર ચાર્ટ અને IFA ગોળી કાઉન્સેલિંગ\n\n૧. 📌 ગામડામાં સરળતાથી મળતો આયર્નયુક્ત આહાર\n• **સવારે**: પલાળેલા **મગ / ચણા**, **ગોળ અને શેકેલી સીંગ/તલ** ની ચીકી અથવા ખજૂર (2–3 નંગ).\n• **બપોરે**: બાજરી/જુવાર/ઘઉંની રોટલી, **લીલા પાંદડાવાળા શાકભાજી** (પાલક, મેથી, તાદળજો, સરગવાની શીંગ/પાન), **તુવેર/મગની દાળ**, છાશ અને **લીંબુ નીચોવેલું સલાડ** (Vitamin C આયર્ન શોષવામાં મદદ કરે!).\n• **સાંજે**: શેકેલા ચણા, **બીટ/ગાજર**, મોસમી ફળો (જામફળ, આમળા, સંતરા, પપૈયું — પાકું પપૈયું).\n• **રાત્રે**: દૂધ (IFA થી 2 કલાક અલગ!), ખીચડી/રોટલી-શાક.\n\n૨. 💡 IFA ગોળીની ગેરમાન્યતા દૂર કરવા આશા/ANM સંવાદ\n• **“ગોળીથી ઉલટી/ગભરામણ થાય છે”** → ગોળી **ખાલી પેટે ન લો**. **રાત્રે જમ્યાના 30 મિનિટ પછી** પાણી/લીંબુ પાણી સાથે લો અને સૂઈ જાઓ.\n• **“ઝાડા કાળા થાય છે”** → આ **બિલકુલ સામાન્ય** છે! વધારાનું આયર્ન બહાર નીકળે છે, આ કોઈ બીમારી નથી.\n• **“કબજિયાત થાય છે”** → દિવસમાં 8–10 ગ્લાસ પાણી, ફળો અને લીલા શાકભાજી વધારો.\n• **મહત્વનું**: **ચા, કોફી, દૂધ અને Calcium ગોળી** — IFA ગોળીથી **ઓછામાં ઓછા 2 કલાક અલગ** રાખો."
+    },
+    {
+      "id": "namoshree_scheme",
+      "category": "Schemes",
+      "titleGu": "નમોશ્રી યોજના (Namo Shree Scheme — ₹12,000 સહાય)",
+      "keywords": [
+        "namoshree",
+        "namo shree",
+        "નમોશ્રી",
+        "યોજના",
+        "scheme",
+        "12000",
+        "₹12,000",
+        "dbt",
+        "સહાય",
+        "પુરાવા",
+        "documents"
+      ],
+      "response": "# 📋 નમોશ્રી યોજના (Namo Shree Scheme • કુલ ₹12,000 સહાય)\n\n૧. 📊 મળવાપાત્ર સહાય (DBT સીધા બેંક ખાતામાં)\n• ગુજરાત સરકાર દ્વારા **SC/ST, NFSA રેશનકાર્ડ, આયુષ્માન કાર્ડ, E-Shram, વિધવા/દિવ્યાંગ** અને પાત્ર લાભાર્થી માતાઓને **₹12,000** ની સહાય.\n• **હપ્તા મુજબ વિતરણ** (TeCHO+ / RCH નોંધણી અને શરતો પૂર્ણ થતાં):\n  - **ANC નોંધણી / પ્રારંભિક તપાસ** → પ્રથમ હપ્તો\n  - **સંસ્થાકીય ડિલિવરી (Institutional Delivery)** → મુખ્ય હપ્તો\n  - **શિશુ રસીકરણ (BCG, OPV, Pentavalent, MR)** → અંતિમ હપ્તો\n\n૨. ✅ જરૂરી આધાર પુરાવા (Checklist)\n• માતાનું **આધાર કાર્ડ (Aadhaar)** + બેંક ખાતા સાથે **DBT / NPCI Link**\n• **મમતા કાર્ડ (MCP)** અને **TeCHO+ / RCH ID**\n• **જાતિ પ્રમાણપત્ર / NFSA રેશનકાર્ડ / BPL / Ayushman Card** (જે લાગુ પડે તે)\n• માતાનો ચાલુ **મોબાઇલ નંબર**"
+    },
+    {
+      "id": "whatsapp_template",
+      "category": "Communication",
+      "titleGu": "WhatsApp / SMS મુલાકાત રીમાઇન્ડર મેસેજ",
+      "keywords": [
+        "whatsapp",
+        "message",
+        "sms",
+        "મેસેજ",
+        "રીમાઇન્ડર",
+        "reminder",
+        "વોટ્સએપ"
+      ],
+      "response": "# 📝 ગુજરાતી WhatsApp મુલાકાત રીમાઇન્ડર મેસેજ\n\n૧. 📲 ANC મુલાકાત માટે (Copy & Send)\n• *નમસ્તે બહેન,* પેટાકેન્દ્ર **Morjadi (PHC Sagai)** તરફથી શુભેચ્છા. આપની આગામી સગર્ભાવસ્થા તપાસ (ANC) અને રસીકરણ માટે આગામી **મમતા દિવસે (સવારે 9 થી 1)** આપનું **મમતા કાર્ડ** લઈને સમયસર પધારવા વિનંતી. આપનું અને બાળકનું સ્વાસ્થ્ય અમારી પ્રાથમિકતા છે. — *ANM / CHO / ASHA બહેન*\n\n૨. 💉 TD રસી બાકી હોય તો (Copy & Send)\n• *નમસ્તે બહેન,* આપની ધનુર રસી (**Td-1 / Td-2**) ડ્યુ છે. માતા અને નવજાત શિશુના રક્ષણ માટે આગામી મમતા દિવસે રસી મુકાવી લેવા વિનંતી. મદદ માટે આશા બહેનનો સંપર્ક કરો."
+    },
+    {
+      "id": "tho_letter_draft",
+      "category": "Admin",
+      "titleGu": "THO શ્રી ને ગંભીર એનિમિયા ફોલો-અપ પત્ર ડ્રાફ્ટ",
+      "keywords": [
+        "tho",
+        "letter",
+        "પત્ર",
+        "ડ્રાફ્ટ",
+        "draft",
+        "અહેવાલ",
+        "report letter"
+      ],
+      "response": "# 📝 સત્તાવાર પત્ર ડ્રાફ્ટ (THO શ્રી ને રજૂઆત)\n\n૧. 📋 વિષય અને સંબોધન\n• **પ્રતિ**, માનનીય તાલુકા હેલ્થ ઓફિસર (THO) શ્રી,\n• **દ્વારા**: મેડિકલ ઓફિસર શ્રી, PHC Sagai\n• **વિષય**: પેટાકેન્દ્ર Morjadi ખાતે નોંધાયેલ ગંભીર એનિમિયા (Hb < 7 gm%) અને HRP કેસોના ફોલો-અપ અંગેનો અહેવાલ.\n\n૨. 📊 વિગત\n• માનનીય સાહેબશ્રી, પેટાકેન્દ્ર Morjadi હેઠળ હાલની સગર્ભા બહેનોની નિયમિત ANC તપાસ, Td રસીકરણ અને હોમ વિઝિટ કરવામાં આવી રહી છે. ગંભીર એનિમિયા અને હાઈ-રિસ્ક માતાઓને **108 દ્વારા CHC/FRU** ખાતે મૂલ્યાંકન અને સલામત ડિલિવરી માટે રેફર કરવામાં આવી રહેલ છે.\n• આપના માર્ગદર્શન અને આગામી PMSMA સત્રમાં સહકાર બદલ આભાર.\n\n૩. ✅ સહી\n• **આપનો વિશ્વાસુ**, CHO / FHW (ANM), પેટાકેન્દ્ર Morjadi (PHC Sagai)"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ANC Shield",
+  "description": "Interactive Maternal Health (MH) tracking dashboard and pregnant women reporting register for Ayushman Arogya Mandir (AAM) centres with TeCHO+ formula-calculated ANC schedule windows, high-risk screening, vaccination schedules, and Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

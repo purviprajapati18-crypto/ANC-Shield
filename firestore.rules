@@ -1,0 +1,544 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidJoinCodeId(code) {
+      return code is string && code.size() >= 6 && code.size() <= 12 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function myProfilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasProfile() {
+      return isSignedIn() && exists(myProfilePath());
+    }
+
+    function myProfile() {
+      return get(myProfilePath()).data;
+    }
+
+    function isActiveUser() {
+      return hasProfile() && myProfile().isActive == true;
+    }
+
+    function isActiveMemberOf(centreId) {
+      return isActiveUser() && myProfile().centreId == centreId;
+    }
+
+    function isActiveAdminOf(centreId) {
+      return isActiveMemberOf(centreId) && myProfile().role == 'admin';
+    }
+
+    function isActiveAdmin() {
+      return isActiveUser() && myProfile().role == 'admin';
+    }
+
+    function isValidAppUpdateConfig(data) {
+      return data.versionName is string &&
+             data.versionName.size() >= 1 &&
+             data.versionName.size() <= 32 &&
+             data.versionCode is int &&
+             data.versionCode >= 1 &&
+             data.versionCode <= 999999 &&
+             data.apkUrl is string &&
+             data.apkUrl.size() >= 10 &&
+             data.apkUrl.size() <= 1000 &&
+             data.apkUrl.matches('^https://.*') &&
+             data.releaseNotes is string &&
+             data.releaseNotes.size() <= 2000 &&
+             data.isMandatory is bool &&
+             data.publishedAt is timestamp &&
+             data.publishedAt <= request.time &&
+             data.publishedBy is string &&
+             data.publishedBy.size() >= 1 &&
+             data.publishedBy.size() <= 120;
+    }
+
+    function myRole() {
+      return myProfile().role;
+    }
+
+    function isValidPinConfig(data, userId) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.pinHash is string &&
+             data.pinHash.size() >= 20 &&
+             data.pinHash.size() <= 128 &&
+             data.saltB64 is string &&
+             data.saltB64.size() >= 16 &&
+             data.saltB64.size() <= 128 &&
+             data.algorithm is string &&
+             data.algorithm in ['ITERATED_SHA256_V2', 'SHA256_V2'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidAncRecord(data, userId, recordId) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.recordId is string &&
+             data.recordId == recordId &&
+             isValidId(data.recordId) &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 200 &&
+             data.payloadJson is string &&
+             data.payloadJson.size() >= 2 &&
+             data.payloadJson.size() <= 16000 &&
+             data.clientUpdatedAt is int &&
+             data.clientUpdatedAt >= 0 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidSharedAncRecord(data, centreId, recordId) {
+      return data.centreId is string &&
+             data.centreId == centreId &&
+             isValidId(data.centreId) &&
+             data.recordId is string &&
+             data.recordId == recordId &&
+             isValidId(data.recordId) &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 200 &&
+             data.payloadJson is string &&
+             data.payloadJson.size() >= 2 &&
+             data.payloadJson.size() <= 16000 &&
+             data.clientUpdatedAt is int &&
+             data.clientUpdatedAt >= 0 &&
+             data.updatedByUid is string &&
+             data.updatedByUid == request.auth.uid &&
+             data.updatedByName is string &&
+             data.updatedByName.size() >= 1 &&
+             data.updatedByName.size() <= 120 &&
+             data.updatedByRole is string &&
+             data.updatedByRole in ['admin', 'anm'] &&
+             data.updatedByRole == myRole() &&
+             data.isVerified is bool &&
+             data.lastUpdatedBy is string &&
+             data.lastUpdatedBy.size() >= 1 &&
+             data.lastUpdatedBy.size() <= 120 &&
+             data.lastUpdatedByRole is string &&
+             data.lastUpdatedByRole in ['admin', 'anm'] &&
+             data.lastUpdatedByRole == myRole() &&
+             data.verifiedByAdmin is bool &&
+             data.verifiedByAdmin == data.isVerified &&
+             data.lastUpdatedAt is timestamp &&
+             data.lastUpdatedAt <= request.time &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidActivityLog(data, centreId, logId) {
+      return data.centreId is string &&
+             data.centreId == centreId &&
+             isValidId(data.centreId) &&
+             data.logId is string &&
+             data.logId == logId &&
+             isValidId(data.logId) &&
+             data.recordId is string &&
+             isValidId(data.recordId) &&
+             data.motherName is string &&
+             data.motherName.size() >= 1 &&
+             data.motherName.size() <= 200 &&
+             data.actionSummary is string &&
+             data.actionSummary.size() >= 1 &&
+             data.actionSummary.size() <= 280 &&
+             data.actorUid is string &&
+             data.actorUid == request.auth.uid &&
+             data.actorName is string &&
+             data.actorName.size() >= 1 &&
+             data.actorName.size() <= 120 &&
+             data.actorRole is string &&
+             data.actorRole in ['admin', 'anm'] &&
+             data.actorRole == myRole() &&
+             data.clientTimestamp is int &&
+             data.clientTimestamp >= 0 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    function isValidSharedProof(data, centreId, proofId) {
+      return data.centreId is string &&
+             data.centreId == centreId &&
+             isValidId(data.centreId) &&
+             data.proofId is string &&
+             data.proofId == proofId &&
+             isValidId(data.proofId) &&
+             data.ancId is string &&
+             isValidId(data.ancId) &&
+             data.visitTag is string &&
+             data.visitTag.size() >= 1 &&
+             data.visitTag.size() <= 80 &&
+             data.caption is string &&
+             data.caption.size() <= 240 &&
+             data.extractedAiSummary is string &&
+             data.extractedAiSummary.size() <= 4000 &&
+             data.capturedTimestamp is int &&
+             data.capturedTimestamp >= 0 &&
+             data.imageBase64 is string &&
+             data.imageBase64.size() >= 32 &&
+             data.imageBase64.size() <= 700000 &&
+             data.mimeType is string &&
+             data.mimeType == 'image/jpeg' &&
+             data.uploadedByUid is string &&
+             data.uploadedByUid.size() >= 1 &&
+             data.uploadedByUid.size() <= 128 &&
+             data.uploadedByName is string &&
+             data.uploadedByName.size() >= 1 &&
+             data.uploadedByName.size() <= 120 &&
+             data.uploadedByRole is string &&
+             data.uploadedByRole in ['admin', 'anm'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidUserProfileBase(data) {
+      return data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 120 &&
+             data.email is string &&
+             data.email.size() >= 3 &&
+             data.email.size() <= 200 &&
+             data.role is string &&
+             data.role in ['admin', 'anm'] &&
+             data.centreId is string &&
+             isValidId(data.centreId) &&
+             data.isActive is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    // RBAC User Profiles
+    // 1. Users can read/create/update their own profile (name only on update).
+    // 2. Active CHO Admins can read/list staff in their own centreId and toggle isActive on ANM accounts only.
+    match /users/{uid} {
+      allow get: if isSignedIn() && (isOwner(uid) || (resource != null && isActiveAdminOf(existing().centreId)));
+      allow list: if isActiveUser() &&
+                     myProfile().role == 'admin' &&
+                     resource.data.centreId == myProfile().centreId;
+
+      allow create: if isOwner(uid) &&
+                       isValidId(uid) &&
+                       isValidUserProfileBase(incoming()) &&
+                       incoming().isActive == true &&
+                       (
+                         (
+                           incoming().role == 'admin' &&
+                           incoming().keys().hasAll(['name', 'email', 'role', 'centreId', 'isActive', 'createdAt']) &&
+                           incoming().keys().hasOnly(['name', 'email', 'role', 'centreId', 'isActive', 'createdAt']) &&
+                           getAfter(/databases/$(database)/documents/centres/$(incoming().centreId)).data.adminUid == request.auth.uid
+                         ) ||
+                         (
+                           incoming().role == 'anm' &&
+                           incoming().keys().hasAll(['name', 'email', 'role', 'centreId', 'isActive', 'createdAt', 'joinCode']) &&
+                           incoming().keys().hasOnly(['name', 'email', 'role', 'centreId', 'isActive', 'createdAt', 'joinCode']) &&
+                           isValidJoinCodeId(incoming().joinCode) &&
+                           exists(/databases/$(database)/documents/join_codes/$(incoming().joinCode)) &&
+                           get(/databases/$(database)/documents/join_codes/$(incoming().joinCode)).data.isActive == true &&
+                           get(/databases/$(database)/documents/join_codes/$(incoming().joinCode)).data.centreId == incoming().centreId
+                         )
+                       );
+
+      allow update: if (
+                         isActiveAdminOf(existing().centreId) &&
+                         existing().role == 'anm' &&
+                         uid != request.auth.uid &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['isActive']) &&
+                         incoming().isActive is bool
+                       ) ||
+                       (
+                         isOwner(uid) &&
+                         isActiveUser() &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name']) &&
+                         incoming().name is string &&
+                         incoming().name.size() >= 1 &&
+                         incoming().name.size() <= 120
+                       );
+
+      allow delete: if false;
+    }
+
+    // Legacy / Per-user Private Security Config (PIN hash)
+    match /users/{userId}/security/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId);
+
+      allow create: if isSignedIn() &&
+                       isOwner(userId) &&
+                       docId == 'pin' &&
+                       isValidId(docId) &&
+                       incoming().keys().hasAll(['userId', 'pinHash', 'saltB64', 'algorithm', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'pinHash', 'saltB64', 'algorithm', 'createdAt', 'updatedAt']) &&
+                       isValidPinConfig(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isOwner(userId) &&
+                       docId == 'pin' &&
+                       isValidId(docId) &&
+                       isValidPinConfig(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['pinHash', 'saltB64', 'algorithm', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isOwner(userId) && isValidId(docId);
+    }
+
+    // Legacy / Per-user ANC records namespace
+    match /users/{userId}/ancRecords/{recordId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(recordId);
+      allow list: if isSignedIn() && isOwner(userId);
+
+      allow create: if isSignedIn() &&
+                       isOwner(userId) &&
+                       isValidId(recordId) &&
+                       incoming().keys().hasAll(['userId', 'recordId', 'name', 'payloadJson', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'recordId', 'name', 'payloadJson', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+                       isValidAncRecord(incoming(), userId, recordId);
+
+      allow update: if isSignedIn() &&
+                       isOwner(userId) &&
+                       isValidId(recordId) &&
+                       isValidAncRecord(incoming(), userId, recordId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().recordId == existing().recordId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'payloadJson', 'clientUpdatedAt', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isOwner(userId) && isValidId(recordId);
+    }
+
+    // Exact-lookup Join Codes (listing prohibited)
+    match /join_codes/{code} {
+      allow get: if isSignedIn() && isValidJoinCodeId(code);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidJoinCodeId(code) &&
+                       incoming().keys().hasAll(['code', 'centreId', 'centreName', 'adminUid', 'isActive', 'createdAt']) &&
+                       incoming().keys().hasOnly(['code', 'centreId', 'centreName', 'adminUid', 'isActive', 'createdAt']) &&
+                       incoming().code == code &&
+                       isValidId(incoming().centreId) &&
+                       incoming().adminUid == request.auth.uid &&
+                       incoming().isActive == true &&
+                       incoming().centreName is string &&
+                       incoming().centreName.size() >= 2 &&
+                       incoming().centreName.size() <= 120 &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       getAfter(/databases/$(database)/documents/centres/$(incoming().centreId)).data.adminUid == request.auth.uid &&
+                       getAfter(/databases/$(database)/documents/centres/$(incoming().centreId)).data.joinCode == code;
+
+      allow update: if isActiveAdminOf(existing().centreId) &&
+                       incoming().code == existing().code &&
+                       incoming().centreId == existing().centreId &&
+                       incoming().adminUid == existing().adminUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['isActive', 'centreName']) &&
+                       incoming().isActive is bool &&
+                       incoming().centreName is string &&
+                       incoming().centreName.size() >= 2 &&
+                       incoming().centreName.size() <= 120;
+
+      allow delete: if isActiveAdminOf(existing().centreId);
+    }
+
+    // Ayushman Arogya Mandir (AAM) Sub-Centres & Shared ANC Register
+    match /centres/{centreId} {
+      allow get: if isActiveMemberOf(centreId);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(centreId) &&
+                       incoming().keys().hasAll(['centreId', 'centreName', 'joinCode', 'adminUid', 'isActive', 'createdAt']) &&
+                       incoming().keys().hasOnly(['centreId', 'centreName', 'phcName', 'joinCode', 'adminUid', 'isActive', 'createdAt']) &&
+                       incoming().centreId == centreId &&
+                       incoming().adminUid == request.auth.uid &&
+                       incoming().isActive == true &&
+                       incoming().centreName is string &&
+                       incoming().centreName.size() >= 2 &&
+                       incoming().centreName.size() <= 120 &&
+                       (!incoming().keys().hasAny(['phcName']) || (incoming().phcName is string && incoming().phcName.size() <= 120)) &&
+                       isValidJoinCodeId(incoming().joinCode) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+                       getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.centreId == centreId;
+
+      allow update: if isActiveAdminOf(centreId) &&
+                       incoming().centreId == existing().centreId &&
+                       incoming().adminUid == existing().adminUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['centreName', 'phcName', 'joinCode', 'isActive']) &&
+                       incoming().centreName is string &&
+                       incoming().centreName.size() >= 2 &&
+                       incoming().centreName.size() <= 120 &&
+                       (!incoming().keys().hasAny(['phcName']) || (incoming().phcName is string && incoming().phcName.size() <= 120)) &&
+                       isValidJoinCodeId(incoming().joinCode) &&
+                       incoming().isActive is bool;
+
+      allow delete: if false;
+
+      // Shared ANC Records with mandatory audit metadata & verification gating
+      match /anc_records/{recordId} {
+        allow get, list: if isActiveMemberOf(centreId);
+
+        allow create: if isActiveMemberOf(centreId) &&
+                         isValidId(recordId) &&
+                         incoming().keys().hasAll([
+                           'centreId', 'recordId', 'name', 'payloadJson',
+                           'clientUpdatedAt', 'updatedByUid', 'updatedByName',
+                           'updatedByRole', 'isVerified',
+                           'lastUpdatedBy', 'lastUpdatedByRole', 'lastUpdatedAt', 'verifiedByAdmin',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'centreId', 'recordId', 'name', 'payloadJson',
+                           'clientUpdatedAt', 'updatedByUid', 'updatedByName',
+                           'updatedByRole', 'isVerified',
+                           'lastUpdatedBy', 'lastUpdatedByRole', 'lastUpdatedAt', 'verifiedByAdmin',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSharedAncRecord(incoming(), centreId, recordId) &&
+                         (incoming().verifiedByAdmin == false || isActiveAdminOf(centreId));
+
+        allow update: if isActiveMemberOf(centreId) &&
+                         isValidId(recordId) &&
+                         isValidSharedAncRecord(incoming(), centreId, recordId) &&
+                         incoming().centreId == existing().centreId &&
+                         incoming().recordId == existing().recordId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'payloadJson', 'clientUpdatedAt',
+                           'updatedByUid', 'updatedByName', 'updatedByRole',
+                           'isVerified',
+                           'lastUpdatedBy', 'lastUpdatedByRole', 'lastUpdatedAt', 'verifiedByAdmin',
+                           'updatedAt'
+                         ]) &&
+                         // ANM edits ALWAYS reset verification to false; only Admin can set verifiedByAdmin = true
+                         (incoming().verifiedByAdmin == false || isActiveAdminOf(centreId));
+
+        allow delete: if isActiveAdminOf(centreId) && isValidId(recordId);
+      }
+
+      // Append-only immutable Live Activity Feed for CHO Admin & centre team
+      match /activity_logs/{logId} {
+        allow get, list: if isActiveMemberOf(centreId);
+
+        allow create: if isActiveMemberOf(centreId) &&
+                         isValidId(logId) &&
+                         incoming().keys().hasAll([
+                           'centreId', 'logId', 'recordId', 'motherName',
+                           'actionSummary', 'actorUid', 'actorName', 'actorRole',
+                           'clientTimestamp', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'centreId', 'logId', 'recordId', 'motherName',
+                           'actionSummary', 'actorUid', 'actorName', 'actorRole',
+                           'clientTimestamp', 'createdAt'
+                         ]) &&
+                         isValidActivityLog(incoming(), centreId, logId);
+
+        allow update, delete: if false;
+      }
+
+      // Shared Proof Vault Photos (compressed JPEG Base64 <= 700 KB) synced live between ANM and CHO
+      match /anc_proofs/{proofId} {
+        allow get, list: if isActiveMemberOf(centreId);
+
+        allow create: if isActiveMemberOf(centreId) &&
+                         isValidId(proofId) &&
+                         incoming().keys().hasAll([
+                           'centreId', 'proofId', 'ancId', 'visitTag', 'caption',
+                           'extractedAiSummary', 'capturedTimestamp', 'imageBase64',
+                           'mimeType', 'uploadedByUid', 'uploadedByName', 'uploadedByRole',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'centreId', 'proofId', 'ancId', 'visitTag', 'caption',
+                           'extractedAiSummary', 'capturedTimestamp', 'imageBase64',
+                           'mimeType', 'uploadedByUid', 'uploadedByName', 'uploadedByRole',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSharedProof(incoming(), centreId, proofId) &&
+                         incoming().uploadedByUid == request.auth.uid &&
+                         incoming().uploadedByRole == myRole();
+
+        allow update: if isActiveMemberOf(centreId) &&
+                         isValidId(proofId) &&
+                         isValidSharedProof(incoming(), centreId, proofId) &&
+                         incoming().centreId == existing().centreId &&
+                         incoming().proofId == existing().proofId &&
+                         incoming().ancId == existing().ancId &&
+                         incoming().imageBase64 == existing().imageBase64 &&
+                         incoming().uploadedByUid == existing().uploadedByUid &&
+                         incoming().uploadedByName == existing().uploadedByName &&
+                         incoming().uploadedByRole == existing().uploadedByRole &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'visitTag', 'caption', 'extractedAiSummary', 'updatedAt'
+                         ]);
+
+        allow delete: if isValidId(proofId) && (
+                           isActiveAdminOf(centreId) ||
+                           (isActiveMemberOf(centreId) && existing().uploadedByUid == request.auth.uid)
+                         );
+      }
+    }
+
+    // In-App APK Update Broadcast (readable by all users; writable only by active CHO/Admin)
+    match /app_config/anc_shield_latest {
+      allow read: if true;
+      allow create, update: if isActiveAdmin() &&
+                               incoming().keys().hasAll([
+                                 'versionName', 'versionCode', 'apkUrl',
+                                 'releaseNotes', 'isMandatory', 'publishedAt', 'publishedBy'
+                               ]) &&
+                               incoming().keys().hasOnly([
+                                 'versionName', 'versionCode', 'apkUrl',
+                                 'releaseNotes', 'isMandatory', 'publishedAt', 'publishedBy'
+                               ]) &&
+                               isValidAppUpdateConfig(incoming());
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "entities": {
+    "PinSecurityConfig": {
+      "title": "PinSecurityConfig",
+      "description": "Per-user salted/iterated SHA-256 hash metadata for the 4-digit ANC Shield app lock PIN.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this PIN record."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "Base64-encoded iterated SHA-256 digest of the salt and 4-digit PIN."
+        },
+        "saltB64": {
+          "type": "string",
+          "description": "Base64-encoded 16-byte random cryptographic salt."
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": ["ITERATED_SHA256_V2", "SHA256_V2"],
+          "description": "Key-derivation algorithm identifier used to compute pinHash."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the PIN record was first created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the PIN record was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "pinHash", "saltB64", "algorithm", "createdAt", "updatedAt"]
+    },
+    "AncMotherRecord": {
+      "title": "AncMotherRecord",
+      "description": "Per-user synced ANC mother record pushed from the offline pending sync queue (legacy personal namespace).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this ANC record."
+        },
+        "recordId": {
+          "type": "string",
+          "description": "Unique sanitized ANC record identifier matching the Firestore document ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Mother's display name for indexing and audit visibility."
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "JSON-serialized PregnantWomanRecord payload for lossless clinical sync."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the latest client-side mutation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was first synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last synced."
+        }
+      },
+      "required": ["userId", "recordId", "name", "payloadJson", "clientUpdatedAt", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "RBAC user profile binding an authenticated Google/Firebase user to an Ayushman Arogya Mandir (AAM) centre and role.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the CHO or ANM staff member."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "anm"],
+          "description": "RBAC role: 'admin' for CHO, 'anm' for ANM field staff."
+        },
+        "centreId": {
+          "type": "string",
+          "description": "Assigned AAM centre identifier (default 'aam_morjadi')."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the staff account is enabled for live register access."
+        },
+        "joinCode": {
+          "type": "string",
+          "description": "Normalized join code used by ANM staff when enrolling into the centre."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was created."
+        }
+      },
+      "required": ["name", "email", "role", "centreId", "isActive", "createdAt"]
+    },
+    "AamCentre": {
+      "title": "AamCentre",
+      "description": "Ayushman Arogya Mandir (Sub-Centre) metadata and team join code.",
+      "type": "object",
+      "properties": {
+        "centreId": {
+          "type": "string",
+          "description": "Unique AAM centre identifier matching the document ID."
+        },
+        "centreName": {
+          "type": "string",
+          "description": "Human-readable name of the Sub-Centre (e.g., AAM Morjadi)."
+        },
+        "joinCode": {
+          "type": "string",
+          "description": "Normalized 6-character alphanumeric join code (displayed as XXX-XXX)."
+        },
+        "adminUid": {
+          "type": "string",
+          "description": "Firebase UID of the CHO Admin who created the centre."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the centre is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the centre was created."
+        }
+      },
+      "required": ["centreId", "centreName", "joinCode", "adminUid", "isActive", "createdAt"]
+    },
+    "JoinCode": {
+      "title": "JoinCode",
+      "description": "Exact-lookup index mapping a normalized 6-character Join Code to an AAM centreId.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Normalized uppercase alphanumeric join code matching the document ID."
+        },
+        "centreId": {
+          "type": "string",
+          "description": "Target AAM centre identifier."
+        },
+        "centreName": {
+          "type": "string",
+          "description": "Display name of the target AAM centre."
+        },
+        "adminUid": {
+          "type": "string",
+          "description": "Firebase UID of the CHO Admin owning this code."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the join code currently accepts new ANM enrollments."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the join code was created."
+        }
+      },
+      "required": ["code", "centreId", "centreName", "adminUid", "isActive", "createdAt"]
+    },
+    "SharedAncRecord": {
+      "title": "SharedAncRecord",
+      "description": "Shared live ANC mother record stored under an AAM centre and accessed by active CHO and ANM members.",
+      "type": "object",
+      "properties": {
+        "centreId": {
+          "type": "string",
+          "description": "Owning AAM centre identifier."
+        },
+        "recordId": {
+          "type": "string",
+          "description": "Unique sanitized ANC record identifier matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Mother's display name for indexing."
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "JSON-serialized PregnantWomanRecord payload."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the latest client-side mutation."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase UID of the member who last wrote this record."
+        },
+        "updatedByName": {
+          "type": "string",
+          "description": "Display name of the member who last wrote this record."
+        },
+        "updatedByRole": {
+          "type": "string",
+          "enum": ["admin", "anm"],
+          "description": "Role of the member who last wrote this record."
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Whether a CHO Admin has verified this record."
+        },
+        "lastUpdatedBy": {
+          "type": "string",
+          "description": "Display name of the user who last created or edited this record."
+        },
+        "lastUpdatedByRole": {
+          "type": "string",
+          "enum": ["admin", "anm"],
+          "description": "Role of the user who last created or edited this record."
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest create/edit."
+        },
+        "verifiedByAdmin": {
+          "type": "boolean",
+          "description": "True when saved/approved by CHO Admin; automatically false when added/edited by ANM."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": [
+        "centreId",
+        "recordId",
+        "name",
+        "payloadJson",
+        "clientUpdatedAt",
+        "updatedByUid",
+        "updatedByName",
+        "updatedByRole",
+        "isVerified",
+        "lastUpdatedBy",
+        "lastUpdatedByRole",
+        "lastUpdatedAt",
+        "verifiedByAdmin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CentreActivityLog": {
+      "title": "CentreActivityLog",
+      "description": "Append-only chronological audit event displayed in the Live ANM Activity Feed inside the Admin Panel.",
+      "type": "object",
+      "properties": {
+        "centreId": { "type": "string" },
+        "logId": { "type": "string" },
+        "recordId": { "type": "string" },
+        "motherName": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["admin", "anm"] },
+        "clientTimestamp": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "centreId", "logId", "recordId", "motherName", "actionSummary",
+        "actorUid", "actorName", "actorRole", "clientTimestamp", "createdAt"
+      ]
+    },
+    "SharedAncProof": {
+      "title": "SharedAncProof",
+      "description": "Compressed JPEG proof photo synced between ANM field devices and CHO Admin via Firestore.",
+      "type": "object",
+      "properties": {
+        "centreId": { "type": "string" },
+        "proofId": { "type": "string" },
+        "ancId": { "type": "string" },
+        "visitTag": { "type": "string" },
+        "caption": { "type": "string" },
+        "extractedAiSummary": { "type": "string" },
+        "capturedTimestamp": { "type": "integer" },
+        "imageBase64": { "type": "string" },
+        "mimeType": { "type": "string", "enum": ["image/jpeg"] },
+        "uploadedByUid": { "type": "string" },
+        "uploadedByName": { "type": "string" },
+        "uploadedByRole": { "type": "string", "enum": ["admin", "anm"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "centreId", "proofId", "ancId", "visitTag", "caption",
+        "extractedAiSummary", "capturedTimestamp", "imageBase64", "mimeType",
+        "uploadedByUid", "uploadedByName", "uploadedByRole", "createdAt", "updatedAt"
+      ]
+    },
+    "AppUpdateBroadcast": {
+      "title": "AppUpdateBroadcast",
+      "description": "Latest ANC Shield APK release broadcast metadata for in-app update prompts.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "apkUrl": { "type": "string" },
+        "releaseNotes": { "type": "string" },
+        "isMandatory": { "type": "boolean" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "publishedBy": { "type": "string" }
+      },
+      "required": [
+        "versionName", "versionCode", "apkUrl", "releaseNotes",
+        "isMandatory", "publishedAt", "publishedBy"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/security/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PinSecurityConfig"
+      },
+      "description": "Stores each authenticated user's private security configuration documents (currently document id 'pin')."
+    },
+    "/users/{userId}/ancRecords/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/AncMotherRecord"
+      },
+      "description": "Stores each authenticated user's legacy synced ANC records."
+    },
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores RBAC user profile, role, assigned centreId, and active status."
+    },
+    "/centres/{centreId}": {
+      "schema": {
+        "$ref": "#/entities/AamCentre"
+      },
+      "description": "Stores Ayushman Arogya Mandir (AAM) centre metadata and active join code."
+    },
+    "/join_codes/{code}": {
+      "schema": {
+        "$ref": "#/entities/JoinCode"
+      },
+      "description": "Exact-lookup mapping of normalized 6-character Join Codes to AAM centre IDs (listing prohibited)."
+    },
+    "/centres/{centreId}/anc_records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/SharedAncRecord"
+      },
+      "description": "Shared live ANC register synced remotely between the CHO Admin and linked ANM staff."
+    },
+    "/centres/{centreId}/activity_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/CentreActivityLog"
+      },
+      "description": "Append-only live ANM/CHO activity feed entries for audit and recordkeeping."
+    },
+    "/centres/{centreId}/anc_proofs/{proofId}": {
+      "schema": {
+        "$ref": "#/entities/SharedAncProof"
+      },
+      "description": "Compressed proof photos (Base64 JPEG <= 700 KB) synced live between ANM and CHO devices."
+    },
+    "/app_config/anc_shield_latest": {
+      "schema": {
+        "$ref": "#/entities/AppUpdateBroadcast"
+      },
+      "description": "Publicly readable latest APK release configuration writable only by active CHO/Admin accounts."
+    }
+  }
+}

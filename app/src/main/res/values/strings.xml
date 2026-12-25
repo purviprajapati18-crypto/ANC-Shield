@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">ANC Shield</string>
+    <string name="header_title_gu">સગર્ભા અહેવાલ &amp; MH</string>
+    <string name="header_badge_techo">TeCHO+ સુસંગત</string>
+    <string name="subcentre_subtitle">Ayushman Arogya Mandir • TeCHO+ Companion</string>
+    <string name="tab_report">સગર્ભા અહેવાલ</string>
+    <string name="tab_mh">MH ડેશબોર્ડ</string>
+    <string name="tab_due">ડ્યુ યાદી</string>
+    <string name="tab_vaccine">રસીકરણ (TD)</string>
+    <string name="tab_formulas">ફોર્મ્યુલા &amp; કેલ્ક્યુલેટર</string>
+    <string name="btn_new_mother">નવી સગર્ભા ઉમેરો</string>
+    <string name="btn_monthly_summary">માસિક અહેવાલ</string>
+    <string name="btn_sync_sheet">Sheet સિંક</string>
+    <string name="btn_import_sheet">ડેટા ઈમ્પોર્ટ</string>
+    <string name="btn_export_csv">CSV ડાઉનલોડ</string>
+    <string name="btn_export_pdf">PDF અહેવાલ</string>
+    <string name="btn_gemini_ai">TeCHO+ AI સહાયક</string>
+    <string name="search_placeholder">નામ, TeCHO ID અથવા મોબાઈલ નંબર શોધો...</string>
+    <string name="footer_credit">© 2026 ANC Shield • TeCHO+ પોર્ટલ સુસંગત ગણતરી</string>
+</resources>
